@@ -175,6 +175,11 @@ public class XWPFChartSpace {
             final CTNumData xNumCache = ctPlotArea.getScatterChartList().get(0)
                     .getSerList().get(0).getXVal().getNumRef().getNumCache();
             xNumCache.setFormatCode("dd/mm/yyyy\\ hh:mm");
+            xNumCache.getPtCount().setVal(values.size());
+
+            final CTNumData yNumCache = ctPlotArea.getScatterChartList().get(0)
+                    .getSerList().get(0).getYVal().getNumRef().getNumCache();
+            yNumCache.getPtCount().setVal(values.size());
 
             // format date axis
             final CTNumFmt dateAxisFormat = ctPlotArea.getValAxList().get(0).getNumFmt();
